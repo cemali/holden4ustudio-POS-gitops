@@ -14,4 +14,4 @@ resources:
 images:
   - name: ghcr.io/GITHUB_USERNAME/holden4ustudio-pos
     # Starts at "latest"; after your next push CI replaces this with sha-xxxxxxx.
-    newTag: latest
+    newTag: sha-61220cd
