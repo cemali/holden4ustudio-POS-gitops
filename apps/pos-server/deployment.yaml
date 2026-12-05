@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pos-server
+  labels:
+    app.kubernetes.io/name: pos-server
+spec:
+  # NeDB keeps its data in files on ONE disk, so only one pod may run at a time.
+  replicas: 1
+  # Stop the old pod before starting the new one, so two pods never share the data files.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pos-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pos-server
+    spec:
+      # Needed only while the GHCR package is private (see README).
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000      # the "node" user in the node:26-alpine image
+        runAsGroup: 1000
+        fsGroup: 1000        # makes the mounted volume writable by that user
+      containers:
+        - name: pos-server
+          # The tag is set in kustomization.yaml (images: newTag) and bumped by CI.
+          image: ghcr.io/GITHUB_USERNAME/holden4ustudio-pos
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8001
+          env:
+            - name: PORT
+              value: "8001"
+            - name: NODE_ENV
+              value: production
+          volumeMounts:
+            - name: data
+              mountPath: /app/databases
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pos-server-data

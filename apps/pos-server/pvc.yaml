@@ -1,0 +1,14 @@
+# Persistent storage for the NeDB database files (/app/databases).
+# Uses the cluster's default StorageClass (every major cloud provides one).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pos-server-data
+  labels:
+    app.kubernetes.io/name: pos-server
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

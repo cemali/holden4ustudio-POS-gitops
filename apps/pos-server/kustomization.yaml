@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: pos
+
+resources:
+  - namespace.yaml
+  - pvc.yaml
+  - deployment.yaml
+  - service.yaml
+
+# CI updates newTag on every push to main of the app repo.
+# This one line is the "GitOps" part: Git says which version runs.
+images:
+  - name: ghcr.io/GITHUB_USERNAME/holden4ustudio-pos
+    # Starts at "latest"; after your next push CI replaces this with sha-xxxxxxx.
+    newTag: latest
