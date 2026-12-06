@@ -29,7 +29,7 @@ push to holden4ustudio-POS (main)
 
 ### 1. Put your GitHub username in the files
 ```bash
-grep -rl GITHUB_USERNAME . | xargs sed -i 's/GITHUB_USERNAME/<your-github-username-lowercase>/g'
+grep -rl cemali . | xargs sed -i 's/cemali/<your-github-username-lowercase>/g'
 ```
 (GHCR image names must be lowercase.)
 

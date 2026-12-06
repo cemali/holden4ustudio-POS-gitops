@@ -29,7 +29,7 @@ spec:
       containers:
         - name: pos-server
           # The tag is set in kustomization.yaml (images: newTag) and bumped by CI.
-          image: ghcr.io/GITHUB_USERNAME/holden4ustudio-pos
+          image: ghcr.io/cemali/holden4ustudio-pos
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

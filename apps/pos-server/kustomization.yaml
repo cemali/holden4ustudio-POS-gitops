@@ -12,6 +12,6 @@ resources:
 # CI updates newTag on every push to main of the app repo.
 # This one line is the "GitOps" part: Git says which version runs.
 images:
-  - name: ghcr.io/GITHUB_USERNAME/holden4ustudio-pos
+  - name: ghcr.io/cemali/holden4ustudio-pos
     # Starts at "latest"; after your next push CI replaces this with sha-xxxxxxx.
     newTag: sha-a7236ac

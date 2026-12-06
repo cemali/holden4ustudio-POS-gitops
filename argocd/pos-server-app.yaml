@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/GITHUB_USERNAME/holden4ustudio-POS-gitops.git
+    repoURL: https://github.com/cemali/holden4ustudio-POS-gitops.git
     targetRevision: main
     path: apps/pos-server
   destination:
