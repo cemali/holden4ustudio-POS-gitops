@@ -1,5 +1,5 @@
 # Exposes the POS API (and Socket.IO) on port 80.
-# type: LoadBalancer gives you a public IP on any cloud cluster.
+# type: ClusterIP gives you a public IP on any cloud cluster.
 # Later you can switch to ClusterIP + an Ingress with HTTPS.
 apiVersion: v1
 kind: Service
@@ -8,7 +8,7 @@ metadata:
   labels:
     app.kubernetes.io/name: pos-server
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app.kubernetes.io/name: pos-server
   ports:
