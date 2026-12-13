@@ -18,9 +18,6 @@ spec:
       labels:
         app.kubernetes.io/name: pos-server
     spec:
-      # Needed only while the GHCR package is private (see README).
-      imagePullSecrets:
-        - name: ghcr-pull
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000      # the "node" user in the node:26-alpine image

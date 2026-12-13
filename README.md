@@ -53,16 +53,8 @@ kubectl -n argocd get secret argocd-initial-admin-secret \
 ```
 Change the password after first login, then delete `argocd-initial-admin-secret`.
 
-### 3. Let the cluster pull your private image
-Create a GitHub **personal access token (classic)** with only `read:packages`, then:
-```bash
-kubectl create namespace pos
-kubectl -n pos create secret docker-registry ghcr-pull \
-  --docker-server=ghcr.io \
-  --docker-username=<your-github-username> \
-  --docker-password=<read-packages-token>
-```
-(If you make the GHCR package public instead, you can skip this.)
+### 3. Container image
+The image `ghcr.io/cemali/holden4ustudio-pos` is a **public** GHCR package, so the cluster pulls it without credentials. (If you ever make it private again, create a `docker-registry` secret with a `read:packages` token and add `imagePullSecrets` back to `deployment.yaml`.)
 
 ### 4. If this GitOps repo is private, give Argo CD read access
 ```bash
