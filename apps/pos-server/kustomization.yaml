@@ -8,6 +8,10 @@ resources:
   - pvc.yaml
   - deployment.yaml
   - service.yaml
+  - managed-cert.yaml
+  - frontend-config.yaml
+  - backend-config.yaml
+  - ingress.yaml
 
 # CI updates newTag on every push to main of the app repo.
 # This one line is the "GitOps" part: Git says which version runs.

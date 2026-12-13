@@ -1,0 +1,7 @@
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: pos-cert
+spec:
+  domains:
+    - pos.holden4ustudiocloud.com

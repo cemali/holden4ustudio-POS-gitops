@@ -1,0 +1,16 @@
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: pos-backend
+spec:
+  iap:
+    enabled: true
+    oauthclientCredentials:
+      secretName: pos-iap-oauth
+  healthCheck:
+    type: HTTP
+    requestPath: /
+    port: 8001
+  customResponseHeaders:
+    headers:
+      - "Strict-Transport-Security: max-age=31536000"

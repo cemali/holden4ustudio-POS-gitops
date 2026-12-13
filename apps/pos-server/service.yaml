@@ -1,12 +1,16 @@
-# Exposes the POS API (and Socket.IO) on port 80.
-# type: ClusterIP gives you a public IP on any cloud cluster.
-# Later you can switch to ClusterIP + an Ingress with HTTPS.
+# Internal Service for the POS API (and Socket.IO) on port 80.
+# type: ClusterIP keeps it private; public HTTPS access goes through ingress.yaml.
+# neg: sends Ingress traffic straight to the pod (container-native load balancing).
+# backend-config: applies backend-config.yaml (Google sign-in via IAP, health check, HSTS).
 apiVersion: v1
 kind: Service
 metadata:
   name: pos-server
   labels:
     app.kubernetes.io/name: pos-server
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "pos-backend"}'
 spec:
   type: ClusterIP
   selector:

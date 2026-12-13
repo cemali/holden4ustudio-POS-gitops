@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pos-server
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.global-static-ip-name: pos-ip
+    networking.gke.io/managed-certificates: pos-cert
+    networking.gke.io/v1beta1.FrontendConfig: pos-frontend
+spec:
+  defaultBackend:
+    service:
+      name: pos-server
+      port:
+        number: 80
