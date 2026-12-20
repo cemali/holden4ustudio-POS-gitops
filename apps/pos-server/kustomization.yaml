@@ -18,4 +18,4 @@ resources:
 images:
   - name: ghcr.io/cemali/holden4ustudio-pos
     # Starts at "latest"; after your next push CI replaces this with sha-xxxxxxx.
-    newTag: sha-cabacdc
+    newTag: sha-3c0e1fe
